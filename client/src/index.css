@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Preset: Mossy Hollow + Gold 🌿 */
+  --color-white: rgba(255, 255, 255, 0.85);
+  
+  /* Pale Mossy Lichen Background Scales */
+  --color-slate-50: #f5f6f1;
+  --color-slate-950: #0f180f;
+  
+  /* Mossy Deep Forest Text Scales */
+  --color-slate-900: #172216;
+  --color-slate-800: #2b3a2a;
+  --color-slate-700: #3e503d;
+  --color-slate-600: #546953;
+  --color-slate-500: #6c836b;
+  --color-slate-400: #879f86;
+  --color-slate-300: rgba(46, 66, 45, 0.12); /* Moss border highlight */
+  --color-slate-200: rgba(46, 66, 45, 0.08);
+  --color-slate-100: rgba(46, 66, 45, 0.04);
+
+  /* Deep Moss Green Color Scales */
+  --color-brand-50: #f4f8f4;
+  --color-brand-100: #e4ece4;
+  --color-brand-200: #cbdbcb;
+  --color-brand-300: #a4bea3;
+  --color-brand-400: #789d77;
+  --color-brand-500: #2c452b; /* Deep Moss */
+  --color-brand-600: #223521;
+  --color-brand-700: #182518;
+  --color-brand-800: #101910;
+  --color-brand-900: #0b110a;
+  --color-brand-950: #050805;
+  
+  /* Bark Bronze Accents */
+  --color-gold-50: #fbf9f4;
+  --color-gold-100: #f6eedb;
+  --color-gold-200: #ead4ab;
+  --color-gold-300: #ddba7c;
+  --color-gold-400: #cf9b4f;
+  --color-gold-500: #b08c50; /* Bark Bronze */
+  --color-gold-600: #97743d;
+  
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Soft moss green and bark bronze ambient glows on a pale lichen canvas */
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(44, 69, 43, 0.03) 0px, transparent 40%),
+      radial-gradient(at 100% 0%, rgba(176, 140, 80, 0.04) 0px, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, .heading-serif {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Premium design utility classes using Moss and Bronze */
+.glass-effect {
+  background: #ffffff;
+  border: 1px solid rgba(46, 66, 45, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(46, 66, 45, 0.03);
+}
+
+.glass-effect-blue {
+  background: rgba(244, 248, 244, 0.95);
+  border: 1px solid rgba(176, 140, 80, 0.25); /* Bark Bronze borders */
+  box-shadow: 0 4px 20px -2px rgba(176, 140, 80, 0.04);
+}
+
+.glass-effect-dark {
+  background: #2c452b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Premium Navbar Style */
+.premium-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(176, 140, 80, 0.15);
+  box-shadow: 0 2px 15px -3px rgba(44, 69, 43, 0.03);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-gold-600;
+}
+
+.bg-gradient-premium {
+  @apply bg-gradient-to-br from-brand-600 via-brand-900 to-brand-950;
+}
+
+.btn-primary {
+  @apply bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 px-5 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border border-brand-600 shadow-md shadow-brand-500/10;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-slate-50 text-brand-500 font-semibold py-2.5 px-5 rounded-xl border border-slate-200 shadow-sm transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
+}
+
+/* Custom inputs styling */
+input, textarea, select {
+  @apply bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20! transition-all;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
