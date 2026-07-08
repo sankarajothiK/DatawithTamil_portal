@@ -77,43 +77,52 @@ export const ExamRepo = {
   },
 
   async create(examData: any) {
+    const formattedQuestions = (examData.questions || []).map((q: any) => ({
+      ...q,
+      id: q.id || q._id || generateId()
+    }));
+    const finalData = { ...examData, questions: formattedQuestions };
+
     if (isLocalDb) {
       const exams = localDb.read('exams');
       const newExam = {
-        ...examData,
+        ...finalData,
         id: generateId(),
         _id: '',
-        createdAt: new Date(),
-        questions: (examData.questions || []).map((q: any) => ({
-          ...q,
-          id: q.id || generateId()
-        }))
+        createdAt: new Date()
       };
       newExam._id = newExam.id;
       exams.push(newExam);
       localDb.write('exams', exams);
       return newExam;
     }
-    return ExamModel.create(examData);
+    return ExamModel.create(finalData);
   },
 
   async update(id: string, examData: any) {
+    const formattedQuestions = examData.questions 
+      ? examData.questions.map((q: any) => ({
+          ...q,
+          id: q.id || q._id || generateId()
+        }))
+      : undefined;
+
+    const finalData = formattedQuestions 
+      ? { ...examData, questions: formattedQuestions }
+      : examData;
+
     if (isLocalDb) {
       const exams = localDb.read('exams');
       const idx = exams.findIndex((e: any) => e.id === id || e._id === id);
       if (idx === -1) return null;
       exams[idx] = {
         ...exams[idx],
-        ...examData,
-        questions: (examData.questions || exams[idx].questions || []).map((q: any) => ({
-          ...q,
-          id: q.id || generateId()
-        }))
+        ...finalData
       };
       localDb.write('exams', exams);
       return exams[idx];
     }
-    return ExamModel.findByIdAndUpdate(id, examData, { new: true });
+    return ExamModel.findByIdAndUpdate(id, finalData, { new: true });
   },
 
   async delete(id: string) {
