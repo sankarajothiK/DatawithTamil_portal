@@ -16,12 +16,23 @@ export interface ParsedQuestion {
  */
 export const extractTextFromPdf = async (pdfBuffer: Buffer): Promise<string> => {
   try {
-    const parse = typeof pdfParse === 'function' ? pdfParse : (pdfParse as any).default;
-    if (!parse || typeof parse !== 'function') {
-      throw new Error('pdf-parse module failed to load correctly');
+    // 1. Support modern pdf-parse library class signature (e.g. Mehmet Kozan fork)
+    if (pdfParse && (pdfParse as any).PDFParse) {
+      const PDFParseClass = (pdfParse as any).PDFParse;
+      const parser = new PDFParseClass({ data: new Uint8Array(pdfBuffer) });
+      const textResult = await parser.getText();
+      await parser.destroy().catch(() => {});
+      return textResult.text;
     }
-    const data = await parse(pdfBuffer);
-    return data.text;
+
+    // 2. Fallback to legacy pdf-parse function signature
+    const parse = typeof pdfParse === 'function' ? pdfParse : (pdfParse as any).default;
+    if (parse && typeof parse === 'function') {
+      const data = await parse(pdfBuffer);
+      return data.text;
+    }
+
+    throw new Error('pdf-parse module failed to resolve to a valid parser function or class');
   } catch (error) {
     console.error('Error parsing PDF:', error);
     throw new Error('Failed to parse PDF document');
