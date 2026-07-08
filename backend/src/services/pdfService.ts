@@ -16,7 +16,11 @@ export interface ParsedQuestion {
  */
 export const extractTextFromPdf = async (pdfBuffer: Buffer): Promise<string> => {
   try {
-    const data = await (pdfParse as any)(pdfBuffer);
+    const parse = typeof pdfParse === 'function' ? pdfParse : (pdfParse as any).default;
+    if (!parse || typeof parse !== 'function') {
+      throw new Error('pdf-parse module failed to load correctly');
+    }
+    const data = await parse(pdfBuffer);
     return data.text;
   } catch (error) {
     console.error('Error parsing PDF:', error);
