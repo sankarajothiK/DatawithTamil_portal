@@ -281,24 +281,24 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mb-4" />
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center text-slate-900">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-brand-500 border-t-transparent mb-4" />
         <p className="font-semibold text-lg">Initializing Secure Portal...</p>
-        <p className="text-sm text-slate-500 mt-2">Setting up full-screen parameters.</p>
+        <p className="text-sm text-slate-400 mt-2">Setting up full-screen parameters.</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white p-6">
-        <div className="bg-red-500/10 border border-red-500/30 p-8 rounded-3xl max-w-md text-center space-y-4">
-          <ShieldAlert className="h-14 w-14 text-red-500 mx-auto" />
-          <h3 className="text-xl font-bold text-red-400">Exam Initialization Error</h3>
-          <p className="text-slate-400 text-sm">{error}</p>
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center text-slate-900 p-6">
+        <div className="bg-red-500/5 border border-red-200 p-8 rounded-3xl max-w-md text-center space-y-4 shadow-sm">
+          <ShieldAlert className="h-14 w-14 text-red-600 mx-auto" />
+          <h3 className="text-xl font-bold text-red-700">Exam Initialization Error</h3>
+          <p className="text-slate-600 text-sm">{error}</p>
           <button
             onClick={() => setPage('dashboard')}
-            className="w-full py-3 bg-red-600 hover:bg-red-700 font-bold rounded-xl transition-colors text-sm"
+            className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-colors text-sm cursor-pointer"
           >
             Return to Dashboard
           </button>
@@ -309,25 +309,24 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
 
   if (violated) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6 text-white select-none">
-        <div className="w-full max-w-md bg-red-950/20 border border-red-900/50 p-8 rounded-3xl text-center space-y-6 shadow-2xl">
-          <div className="h-16 w-16 bg-red-900/30 rounded-full flex items-center justify-center mx-auto text-red-500 animate-pulse">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-slate-900 select-none">
+        <div className="w-full max-w-md bg-white border border-red-100 p-8 rounded-3xl text-center space-y-6 shadow-xl">
+          <div className="h-16 w-16 bg-red-50 rounded-full flex items-center justify-center mx-auto text-red-600 animate-pulse">
             <ShieldAlert className="h-10 w-10" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-extrabold text-red-500">Exam Terminated</h2>
-            <p className="text-slate-300 font-semibold text-sm">Full Screen Mode Violation Detected</p>
+            <h2 className="text-2xl font-bold text-red-700">Exam Terminated</h2>
+            <p className="text-slate-600 font-semibold text-sm">Full Screen Mode Violation Detected</p>
           </div>
-          <p className="text-slate-400 text-xs leading-relaxed">
+          <p className="text-slate-500 text-xs leading-relaxed">
             Your exam was aborted because you exited full screen, pressed ESC, changed browser tabs, or focused another window. Your answers up to this point have been automatically submitted.
           </p>
           <div className="pt-2">
             <button
               onClick={() => {
-                // Return to dashboard
                 setPage('dashboard');
               }}
-              className="w-full py-3.5 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl transition-all shadow-lg shadow-red-900/20 text-sm"
+              className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-red-600/10 text-sm cursor-pointer"
             >
               Go to Dashboard
             </button>
@@ -346,14 +345,14 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
   const progressPercent = Math.round((Object.keys(answers).length / questions.length) * 100) || 0;
 
   return (
-    <div ref={portalRef} className="min-h-screen bg-slate-900 flex flex-col text-slate-100 font-sans select-none">
+    <div ref={portalRef} className="min-h-screen bg-slate-50 flex flex-col text-slate-900 font-sans select-none">
       {/* Top Bar */}
-      <header className="h-16 bg-slate-950 border-b border-slate-800 px-6 flex items-center justify-between">
+      <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-sm">
         <div className="flex items-center space-x-3">
-          <span className="font-extrabold text-base tracking-tight text-blue-500 truncate max-w-[200px] sm:max-w-sm">
+          <span className="font-extrabold text-base tracking-tight text-brand-600 truncate max-w-[200px] sm:max-w-sm">
             {exam?.title}
           </span>
-          <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-bold hidden sm:inline-block">
+          <span className="text-[10px] bg-slate-100 text-slate-500 border border-slate-200 px-2 py-0.5 rounded-md font-bold hidden sm:inline-block">
             ATTEMPT {exam?.attemptNumber}
           </span>
         </div>
@@ -361,15 +360,15 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
         {/* Progress Bar */}
         <div className="hidden md:flex items-center space-x-4 w-96">
           <span className="text-xs text-slate-400 font-medium">Progress</span>
-          <div className="flex-1 bg-slate-800 h-2 rounded-full overflow-hidden">
-            <div className="bg-blue-600 h-full rounded-full transition-all duration-300" style={{ width: `${progressPercent}%` }} />
+          <div className="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden border">
+            <div className="bg-brand-500 h-full rounded-full transition-all duration-300" style={{ width: `${progressPercent}%` }} />
           </div>
-          <span className="text-xs font-bold text-slate-300 w-12 text-right">{progressPercent}%</span>
+          <span className="text-xs font-bold text-slate-500 w-12 text-right">{progressPercent}%</span>
         </div>
 
         <div className="flex items-center space-x-4">
           {/* Timer */}
-          <div className="flex items-center space-x-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl text-amber-500 font-bold text-sm">
+          <div className="flex items-center space-x-2 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-amber-600 font-bold text-sm">
             <Clock className="h-4 w-4" />
             <span>{formatTime(timeLeft)}</span>
           </div>
@@ -377,7 +376,7 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
           <button
             onClick={handleManualSubmit}
             disabled={isSubmitting}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl flex items-center space-x-1.5 text-sm font-bold shadow-lg shadow-emerald-900/10 transition-colors"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl flex items-center space-x-1.5 text-sm font-bold shadow-lg shadow-emerald-700/10 transition-colors cursor-pointer disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
             <span className="hidden sm:inline">Submit</span>
@@ -388,10 +387,10 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
       {/* Main Panel */}
       <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
         {/* Left Side: Question Navigation */}
-        <aside className="w-full md:w-80 bg-slate-950/50 border-r border-slate-800 p-6 flex flex-col overflow-y-auto no-scrollbar md:h-[calc(100vh-4rem)]">
+        <aside className="w-full md:w-80 bg-white border-r border-slate-200 p-6 flex flex-col overflow-y-auto no-scrollbar md:h-[calc(100vh-4rem)] shadow-sm">
           <div className="mb-6">
-            <h3 className="font-bold text-sm text-slate-400 uppercase tracking-wider mb-2">Question Board</h3>
-            <p className="text-xs text-slate-500">Click any box to jump directly to that question.</p>
+            <h3 className="font-bold text-sm text-slate-600 uppercase tracking-wider mb-2">Question Board</h3>
+            <p className="text-xs text-slate-400">Click any box to jump directly to that question.</p>
           </div>
 
           {/* Grid */}
@@ -402,16 +401,16 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
               const flagged = !!markedForReview[qNumId];
               const isCurrent = currentIdx === idx;
 
-              let boxClass = 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-600';
-              if (answered && !flagged) boxClass = 'bg-blue-900/30 text-blue-400 border-blue-800/80 hover:bg-blue-900/40';
-              if (flagged) boxClass = 'bg-amber-900/30 text-amber-400 border-amber-800/80 hover:bg-amber-900/40';
-              if (isCurrent) boxClass += ' ring-2 ring-blue-500 ring-offset-2 ring-offset-slate-900';
+              let boxClass = 'bg-white text-slate-700 border-slate-200 hover:border-brand-500';
+              if (answered && !flagged) boxClass = 'bg-brand-100/50 text-brand-700 border-brand-300 hover:bg-brand-100';
+              if (flagged) boxClass = 'bg-amber-100/50 text-amber-700 border-amber-300 hover:bg-amber-100';
+              if (isCurrent) boxClass += ' ring-2 ring-brand-500 ring-offset-2 ring-offset-white';
 
               return (
                 <button
                   key={qNumId}
                   onClick={() => setCurrentIdx(idx)}
-                  className={`aspect-square rounded-xl border flex items-center justify-center font-bold text-sm transition-all ${boxClass}`}
+                  className={`aspect-square rounded-xl border flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${boxClass}`}
                 >
                   {idx + 1}
                 </button>
@@ -420,17 +419,17 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
           </div>
 
           {/* Guide Legends */}
-          <div className="mt-8 border-t border-slate-800 pt-6 space-y-3">
-            <div className="flex items-center space-x-3 text-xs text-slate-400">
-              <div className="h-4 w-4 bg-slate-900 border border-slate-800 rounded-md" />
+          <div className="mt-8 border-t border-slate-100 pt-6 space-y-3">
+            <div className="flex items-center space-x-3 text-xs text-slate-500">
+              <div className="h-4 w-4 bg-white border border-slate-200 rounded-md" />
               <span>Unvisited</span>
             </div>
-            <div className="flex items-center space-x-3 text-xs text-slate-400">
-              <div className="h-4 w-4 bg-blue-900/30 border border-blue-800/80 rounded-md" />
+            <div className="flex items-center space-x-3 text-xs text-slate-500">
+              <div className="h-4 w-4 bg-brand-100/50 border border-brand-300 rounded-md" />
               <span>Answered</span>
             </div>
-            <div className="flex items-center space-x-3 text-xs text-slate-400">
-              <div className="h-4 w-4 bg-amber-900/30 border border-amber-800/80 rounded-md" />
+            <div className="flex items-center space-x-3 text-xs text-slate-500">
+              <div className="h-4 w-4 bg-amber-100/50 border border-amber-300 rounded-md" />
               <span>Marked for Review</span>
             </div>
           </div>
@@ -441,15 +440,15 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
           {/* Question Text */}
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-blue-500 uppercase tracking-widest">
+              <span className="text-sm font-bold text-brand-600 uppercase tracking-widest">
                 Question {currentIdx + 1} of {questions.length}
               </span>
-              <span className="text-xs bg-slate-800 text-slate-400 px-3 py-1 rounded-full border border-slate-700">
+              <span className="text-xs bg-slate-100 text-slate-500 px-3 py-1 rounded-full border border-slate-200 font-medium">
                 {currentQuestion?.marks} Marks
               </span>
             </div>
 
-            <h2 className="text-xl md:text-2xl font-semibold leading-relaxed text-slate-100">
+            <h2 className="text-xl md:text-2xl font-bold leading-relaxed text-slate-900">
               {currentQuestion?.questionText}
             </h2>
 
@@ -465,16 +464,16 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
                     onClick={() => selectAnswer(letter)}
                     className={`w-full p-4 md:p-5 rounded-2xl border flex items-center space-x-4 cursor-pointer transition-all duration-300 ${
                       isSelected
-                        ? 'bg-blue-600/10 border-blue-500 text-white shadow-lg shadow-blue-500/5'
-                        : 'bg-slate-950/30 border-slate-800 hover:border-slate-700 text-slate-300'
+                        ? 'bg-brand-50 border-brand-500 text-brand-700 shadow-md'
+                        : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
                     }`}
                   >
                     <div className={`h-6 w-6 rounded-full border-2 flex items-center justify-center font-bold text-xs ${
-                      isSelected ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-600 text-slate-400'
+                      isSelected ? 'border-brand-500 bg-brand-500 text-white' : 'border-slate-300 text-slate-400 bg-slate-50'
                     }`}>
                       {letter}
                     </div>
-                    <span className="text-base font-medium">{optText}</span>
+                    <span className="text-base font-semibold">{optText}</span>
                   </label>
                 );
               })}
@@ -482,14 +481,14 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
           </div>
 
           {/* Action Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 mt-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 mt-10">
             <div className="flex space-x-3">
               <button
                 onClick={toggleMarkedForReview}
-                className={`flex items-center space-x-1.5 px-4 py-3 rounded-xl border font-bold text-sm transition-all ${
+                className={`flex items-center space-x-1.5 px-4 py-3 rounded-xl border font-bold text-sm transition-all cursor-pointer ${
                   isMarked
-                    ? 'bg-amber-600/10 border-amber-500 text-amber-400'
-                    : 'bg-slate-950/30 border-slate-800 hover:border-slate-700 text-slate-400'
+                    ? 'bg-amber-50 border-amber-500 text-amber-700'
+                    : 'bg-white border-slate-200 hover:border-slate-350 text-slate-600'
                 }`}
               >
                 <Bookmark className="h-4 w-4" />
@@ -499,7 +498,7 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
               <button
                 onClick={clearAnswer}
                 disabled={!selectedAnswer}
-                className="flex items-center space-x-1.5 px-4 py-3 rounded-xl bg-slate-950/30 border border-slate-800 text-slate-400 hover:text-red-400 hover:border-red-900/30 disabled:opacity-50 disabled:cursor-not-allowed font-bold text-sm transition-all"
+                className="flex items-center space-x-1.5 px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-red-600 hover:border-red-200 disabled:opacity-50 disabled:cursor-not-allowed font-bold text-sm transition-all cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 <span className="hidden sm:inline">Clear Answer</span>
@@ -510,7 +509,7 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
               <button
                 onClick={() => setCurrentIdx(prev => Math.max(0, prev - 1))}
                 disabled={currentIdx === 0}
-                className="btn-secondary bg-slate-950/30 hover:bg-slate-900/60 border-slate-800 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed px-5 py-3 text-sm flex items-center space-x-1"
+                className="btn-secondary px-5 py-3 text-sm flex items-center space-x-1 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Prev</span>
@@ -519,7 +518,7 @@ export const ExamPortal: React.FC<ExamPortalProps> = ({ examId, setPage, setResu
               <button
                 onClick={() => setCurrentIdx(prev => Math.min(questions.length - 1, prev + 1))}
                 disabled={currentIdx === questions.length - 1}
-                className="btn-secondary bg-slate-950/30 hover:bg-slate-900/60 border-slate-800 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed px-5 py-3 text-sm flex items-center space-x-1"
+                className="btn-secondary px-5 py-3 text-sm flex items-center space-x-1 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="h-4 w-4" />
