@@ -47,13 +47,11 @@ export const parseQuestionsHeuristic = (text: string): ParsedQuestion[] => {
   
   // Normalize line endings and spaces
   const cleanText = text.replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ');
-  
-  // Split text by lines and attempt to find question blocks.
-  // Questions typically start with a number followed by a dot, bracket, or dash.
   const lines = cleanText.split('\n');
   let currentQuestion: any = null;
   
-  const questionRegex = /^(\d+)[.\)\-\s]+\s*(.+)/;
+  // Regex to match "Q1.", "Q01.", "Question 1.", "1."
+  const questionRegex = /^\s*Q?(?:uestion\s*)?(\d+)[.\)\-\s\:]+\s*(.+)/i;
   const optionRegex = /^\s*([A-D])[.\)\-\s\:]+\s*(.+)/i;
   const answerRegex = /(?:correct\s+)?answer\s*[:\-=\s]+\s*([A-D])/i;
   const explanationRegex = /(?:explanation|info|rationale)\s*[:\-=\s]+\s*(.+)/i;
@@ -61,6 +59,11 @@ export const parseQuestionsHeuristic = (text: string): ParsedQuestion[] => {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
+
+    // Ignore page headers, footers, and Day section titles
+    if (line.includes('Page ') && line.includes('Data with Tamil')) continue;
+    if (line.match(/^--\s*\d+\s*of\s*\d+\s*--$/i)) continue;
+    if (line.match(/^DAY\s*\d+\s*:/i)) continue;
 
     const qMatch = line.match(questionRegex);
     if (qMatch) {
@@ -94,7 +97,7 @@ export const parseQuestionsHeuristic = (text: string): ParsedQuestion[] => {
 
       const ansMatch = line.match(answerRegex);
       if (ansMatch) {
-        currentQuestion.correctAnswer = ansMatch[1].toUpperCase() as any;
+        currentQuestion.correctAnswer = ansMatch[1].toUpperCase();
         continue;
       }
 
@@ -104,7 +107,7 @@ export const parseQuestionsHeuristic = (text: string): ParsedQuestion[] => {
         continue;
       }
 
-      // If it doesn't match any control, append to question text or explanation depending on state
+      // Append to question text or explanation depending on state
       if (!currentQuestion.optionA) {
         currentQuestion.questionText += ' ' + line;
       } else if (currentQuestion.explanation) {
@@ -142,33 +145,17 @@ const finalizeQuestion = (q: any): ParsedQuestion => {
  * Matches a list of questions with answers parsed from a separate Answer Key PDF
  */
 export const matchWithAnswerKey = (questions: ParsedQuestion[], answerKeyText: string): ParsedQuestion[] => {
-  // Look for pairings like "1. A", "2. B", "Q3: C", "4) D"
   const cleanText = answerKeyText.replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ');
-  const lines = cleanText.split('\n');
-
   const answerMap: { [qNum: number]: 'A' | 'B' | 'C' | 'D' } = {};
-  const pairingRegex = /\b(\d+)[.\)\-\s\:]+\s*([A-D])\b/i;
-
-  lines.forEach(line => {
-    // Scan line for multiple matches (e.g. "1. A   2. B   3. C")
-    const words = line.split(/\s{2,}/); // split by multiple spaces
-    words.forEach(word => {
-      const match = word.match(pairingRegex);
-      if (match) {
-        const qNum = parseInt(match[1], 10);
-        const ans = match[2].toUpperCase() as 'A' | 'B' | 'C' | 'D';
-        answerMap[qNum] = ans;
-      }
-    });
-
-    // Also fallback check on the line itself
-    const lineMatch = line.match(pairingRegex);
-    if (lineMatch) {
-      const qNum = parseInt(lineMatch[1], 10);
-      const ans = lineMatch[2].toUpperCase() as 'A' | 'B' | 'C' | 'D';
-      answerMap[qNum] = ans;
-    }
-  });
+  
+  // Use a global regex scan to capture all question-answer pairs (e.g. "1. A", "2. C") in the text
+  const pairingRegex = /\b(?:Q)?(\d+)[.\)\-\s\:]+\s*([A-D])\b/gi;
+  let match;
+  while ((match = pairingRegex.exec(cleanText)) !== null) {
+    const qNum = parseInt(match[1], 10);
+    const ans = match[2].toUpperCase() as 'A' | 'B' | 'C' | 'D';
+    answerMap[qNum] = ans;
+  }
 
   return questions.map((q, idx) => {
     const qNum = idx + 1;
